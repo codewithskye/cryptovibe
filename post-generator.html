@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoVibe - Post Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <h2>Loading CryptoVibe</h2>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">CryptoVibe</a>
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links">
+                <a href="post-generator.html" class="active">Post Generator</a>
+                <a href="crypto-insights.html">Crypto Insights</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container hidden" id="container">
+        <div class="greeting" id="greeting">
+            <h1 id="greetingText" class="gradient-text"></h1>
+        </div><br><br>
+        
+        <div class="mode-selection" id="modeSelection">
+            <h2>Choose Post Type</h2>
+            <p>Select how you want to generate your posts:</p>
+            <div class="radio-group">
+                <div class="radio-item">
+                    <input type="radio" id="randomPostType" name="postType" value="random">
+                    <label for="randomPostType">Random Posts</label>
+                </div>
+                <div class="radio-item">
+                    <input type="radio" id="profilePostType" name="postType" value="profile">
+                    <label for="profilePostType">Profile-Based Posts</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section hidden" id="randomPostForm">
+            <h3><i class="fas fa-comments"></i> AI Chat Generator</h3><br>
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="ai-message">
+                        <div class="avatar">🤖</div>
+                        <div class="message-content">
+                            <p>Hey there! I'm your crypto-focused AI assistant. Just tell me what's on your mind about crypto, and I'll help you create engaging posts about it!</p>
+                            <p>You can say anything like: "I'm excited about Bitcoin's recent surge" or "Let's talk about DeFi yields" - I'll understand and create amazing content for you.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <textarea id="chatInput" placeholder="Type your message here... (unlimited characters)" rows="3"></textarea>
+                    <button class="send-btn" id="sendChatBtn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="chat-options hidden" id="chatOptions">
+                <div class="option-buttons">
+                    <button class="option-btn" id="generatePostBtn">
+                        <i class="fas fa-magic"></i> Generate Posts
+                    </button>
+                    <button class="option-btn" id="continueConversationBtn">
+                        <i class="fas fa-comments"></i> Continue Chat
+                    </button>
+                </div>
+                <div class="post-settings">
+                    <div class="setting-group">
+                        <label>Post Length:</label>
+                        <select id="postLengthSelect">
+                            <option value="short">Short (200-500 chars)</option>
+                            <option value="long">Long (500-1000+ chars)</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Include Hashtags:</label>
+                        <select id="hashtagsSelect">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section hidden" id="profileForm">
+            <h3><i class="fas fa-user-circle"></i> Smart Profile Analysis</h3><br>
+            <div class="form-group">
+                <label for="xInput">X Username or Profile URL <span class="required">*</span></label>
+                <input type="text" id="xInput" placeholder="@username or https://x.com/username" required>
+                <div class="input-hint">
+                    <i class="fas fa-magic"></i> Just enter the username - our AI will analyze the profile and create personalized content automatically
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="industry">Industry Focus <span class="required">*</span></label>
+                <select id="industry" required>
+                    <option value="">Select an industry</option>
+                    <option value="defi">DeFi</option>
+                    <option value="nfts">NFTs</option>
+                    <option value="trading">Trading</option>
+                    <option value="blockchain">Blockchain</option>
+                    <option value="crypto">General Crypto</option>
+                    <option value="airdrop">Airdrops</option>
+                </select>
+            </div>
+        
+            <div class="form-group">
+                <label for="toneStyle">Content Tone & Style <span class="required">*</span></label>
+                <select id="toneStyle" required>
+                    <option value="">Select a tone</option>
+                    <option value="professional">Professional</option>
+                    <option value="casual">Casual</option>
+                    <option value="enthusiastic">Enthusiastic</option>
+                    <option value="analytical">Analytical</option>
+                    <option value="humorous">Humorous</option>
+                </select>
+            </div>
+        
+            <div class="form-group">
+                <label>Content Types <span class="required">*</span> (Select at least one)</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="announcement" value="announcement">
+                        <label for="announcement">Announcements & Updates</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="education" value="education">
+                        <label for="education">Educational Content</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="market" value="market">
+                        <label for="market">Market Analysis</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="community" value="community">
+                        <label for="community">Community Engagement</label>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="form-group">
+                <label>Include Hashtags? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="hashtagsYes" name="profileHashtags" value="yes">
+                        <label for="hashtagsYes">Yes</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="hashtagsNo" name="profileHashtags" value="no">
+                        <label for="hashtagsNo">No</label>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="form-group">
+                <label>Post Length <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" id="shortPost" name="postLength" value="short" required>
+                        <label for="shortPost">Short (500-1000 characters)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="longPost" name="postLength" value="long">
+                        <label for="longPost">Long (1000-1500+ characters)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" id="bothPosts" name="postLength" value="both" checked>
+                        <label for="bothPosts">Both Short and Long</label>
+                    </div>
+                </div>
+            </div>
+            <button class="generate-btn" id="generateProfileBtn">
+                <i class="fas fa-magic"></i> Generate Profile Posts
+            </button>
+        </div>
+
+        <div class="loading hidden" id="loading">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+            <p id="loadingText">Generating your posts...</p>
+        </div>
+
+        <div class="error hidden" id="error">
+            <div class="error-content">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorText"></span>
+            </div>
+        </div>
+
+        <div class="results hidden" id="results">
+            <div class="profile-summary hidden" id="profileSummary">
+                <h3><i class="fas fa-user-circle"></i> Profile Analysis</h3>
+                <div id="profileInfo"></div>
+            </div>
+            
+            <div class="results-section hidden" id="randomResults">
+                <h3><i class="fas fa-scroll"></i> Generated Posts</h3>
+                <div id="randomPosts"></div>
+            </div>
+            
+            <div class="results-section hidden" id="profileResults">
+                <div class="post-length-section hidden" id="longSection">
+                    <h3><i class="fas fa-scroll"></i> Long Posts (3 samples)</h3>
+                    <div id="longPosts"></div>
+                </div>
+                <div class="post-length-section hidden" id="shortSection">
+                    <h3><i class="fas fa-bolt"></i> Short Posts (3 samples)</h3>
+                    <div id="shortPosts"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Built by Skye: <a href="https://codewithskye.github.io" target="_blank">codewithskye.github.io</a></p>
+        <p>© 2025 CryptoVibe. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
